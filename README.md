@@ -24,7 +24,7 @@ a separate React web client, and PostgreSQL.
 - `apps/web` — web client (planned)
 - `packages/shared` — shared contracts (planned)
 - `docs/product` — charter, vision, scope
-- `docs/requirements` — SRS, workflows, rules, permissions
+- `docs/requirements` — requirements and workflow baselines
 - `docs/architecture` — system design and ADRs
 - `docs/database` — ERD and data dictionary
 - `docs/api` — API conventions and OpenAPI
@@ -36,8 +36,9 @@ a separate React web client, and PostgreSQL.
 1. [Project charter](docs/product/project-charter.md)
 2. [Product vision and scope](docs/product/vision-and-scope.md)
 3. [Requirements discovery plan](docs/requirements/discovery-plan.md)
-4. [Architecture overview](docs/architecture/overview.md)
-5. [Contributing guide](CONTRIBUTING.md)
+4. [V1 requirements baseline](docs/requirements/v1-baseline.md)
+5. [Architecture overview](docs/architecture/overview.md)
+6. [Contributing guide](CONTRIBUTING.md)
 
 Do not implement business rules based on assumptions.
 Validate workflows with process owners first.

@@ -22,4 +22,3 @@ Mark assumptions clearly.
 - [ ] Given ..., when ..., then ...
 
 ## Dependencies and risks
-

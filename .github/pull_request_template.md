@@ -26,4 +26,3 @@ Closes #
 - [ ] No secrets or sensitive data included
 
 ## Evidence
-

@@ -1,9 +1,10 @@
-
 # SDK Alkaline Water Management System
 
-A role-aware operations platform for production, inventory, dispatch, workforce activity, and management reporting at SDK Alkaline Water Limited.
+A role-aware operations platform for production, inventory, dispatch,
+workforce activity, and management reporting at SDK Alkaline Water Limited.
 
-> Status: discovery and engineering foundation. Requirements are being validated; no production functionality is implemented yet.
+> Status: discovery and engineering foundation. Requirements are being validated;
+> no production functionality is implemented yet.
 
 ## Objectives
 
@@ -14,7 +15,8 @@ A role-aware operations platform for production, inventory, dispatch, workforce 
 
 ## Architecture direction
 
-Start with a modular monolith: one backend organized around business modules, a separate React web client, and PostgreSQL. Proposed stack: React + TypeScript, Node.js + TypeScript + Express, PostgreSQL, Prisma, REST/OpenAPI, automated tests, GitHub Actions, and Docker. Validate choices against requirements before implementation.
+Start with a modular monolith: one backend organized around business modules,
+a separate React web client, and PostgreSQL.
 
 ## Repository layout
 
@@ -37,7 +39,8 @@ Start with a modular monolith: one backend organized around business modules, a 
 4. [Architecture overview](docs/architecture/overview.md)
 5. [Contributing guide](CONTRIBUTING.md)
 
-Do not implement business rules based on assumptions. Validate workflows with process owners first.
+Do not implement business rules based on assumptions.
+Validate workflows with process owners first.
 
 ## Delivery principles
 

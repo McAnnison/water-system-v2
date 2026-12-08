@@ -1,6 +1,7 @@
 # Contributing
 
 ## Workflow
+
 1. Create or select an issue describing the problem and expected outcome.
 2. Confirm scope, acceptance criteria, and dependencies.
 3. Create a focused branch from the agreed integration branch.
@@ -10,6 +11,7 @@
 7. Address review feedback; merge only when required checks pass.
 
 ## Branch naming
+
 - `feat/<description>` — capability
 - `fix/<description>` — defect
 - `docs/<description>` — documentation
@@ -18,11 +20,16 @@
 - `test/<description>` — tests
 
 ## Commit messages
+
 Use Conventional Commits: `type(scope): imperative summary`.
 
-Examples: `docs(requirements): define production discovery questions`; `feat(inventory): record stock adjustment`.
+Examples:
+
+- `docs(requirements): define production discovery questions`
+- `feat(inventory): record stock adjustment`
 
 ## Engineering standards
+
 - TypeScript strict mode for application code.
 - Keep domain rules out of controllers and UI components.
 - Validate external input and enforce authorization server-side.
@@ -31,4 +38,5 @@ Examples: `docs(requirements): define production discovery questions`; `feat(inv
 - Prefer focused abstractions and readable code.
 
 ## Current phase
+
 This repository is in requirements discovery. Do not begin feature implementation until workflows, business rules, and acceptance criteria are reviewed.

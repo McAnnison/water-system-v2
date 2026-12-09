@@ -10,9 +10,11 @@ labels: 'type: task'
 ## Context
 
 ## Deliverables
+
 - [ ]
 
 ## Definition of done
+
 - [ ] Deliverables completed
 - [ ] Reviewed by the relevant owner
 - [ ] Documentation updated

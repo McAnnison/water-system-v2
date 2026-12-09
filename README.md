@@ -19,8 +19,31 @@ The repository is organized as a modular monolith with a separate React web clie
 - `apps/web` — React/Vite web client
 - `apps/api` — Node.js API scaffold
 - `packages/shared` — shared transport contracts (placeholder)
+A role-aware operations platform for production, inventory, dispatch,
+workforce activity, and management reporting at SDK Alkaline Water Limited.
+
+> Status: discovery and engineering foundation. Requirements are being validated;
+> no production functionality is implemented yet.
+
+## Objectives
+
+- Capture production and stock activity accurately.
+- Trace stock movement through dispatch and distribution.
+- Define accountable role-based workflows.
+- Provide reliable operational visibility and auditability.
+
+## Architecture direction
+
+Start with a modular monolith: one backend organized around business modules,
+a separate React web client, and PostgreSQL.
+
+## Repository layout
+
+- `apps/api` — backend (planned)
+- `apps/web` — web client (planned)
+- `packages/shared` — shared contracts (planned)
 - `docs/product` — charter, vision, scope
-- `docs/requirements` — SRS, workflows, rules, permissions
+- `docs/requirements` — requirements and workflow baselines
 - `docs/architecture` — system design and ADRs
 - `docs/database` — ERD and data dictionary
 - `docs/api` — API conventions and OpenAPI
@@ -43,6 +66,20 @@ The API exposes `GET http://localhost:4000/health`.
 Build both workspaces with `npm run build`; use `npm run build:web` or `npm run build:api` for individual builds.
 
 ## Engineering principles
+
+## Read first
+
+1. [Project charter](docs/product/project-charter.md)
+2. [Product vision and scope](docs/product/vision-and-scope.md)
+3. [Requirements discovery plan](docs/requirements/discovery-plan.md)
+4. [V1 requirements baseline](docs/requirements/v1-baseline.md)
+5. [Architecture overview](docs/architecture/overview.md)
+6. [Contributing guide](CONTRIBUTING.md)
+
+Do not implement business rules based on assumptions.
+Validate workflows with process owners first.
+
+## Delivery principles
 
 - Requirements and acceptance criteria precede implementation.
 - Every change is linked to an issue and delivered through a pull request.

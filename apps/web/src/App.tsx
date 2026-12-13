@@ -24,7 +24,7 @@ function App() {
     event.preventDefault(); setError('')
     const lines = [...(packs.trim() ? [{ product: '500ml' as const, quantity: qty(packs) }] : []), ...(units.trim() ? [{ product: '16L' as const, quantity: qty(units) }] : [])]
     const dispatch: Dispatch = { id, customer, driver, vehicle, destination, createdAt: new Date().toISOString(), lines }
-    try { validateDispatch(dispatch, dispatches); setDispatches(s => [...s, dispatch]); setId(''); setCustomer(''); setDriver(''); setVehicle(''); setDestination(''); setPacks(''); setUnits(''); setNotice('Dispatch added to the in-memory register.') }
+    try { validateDispatch(dispatch, dispatches); calculateDailyBalances(input, [...dispatches, dispatch]); setDispatches(s => [...s, dispatch]); setId(''); setCustomer(''); setDriver(''); setVehicle(''); setDestination(''); setPacks(''); setUnits(''); setNotice('Dispatch added to the in-memory register.') }
     catch (e) { setError(e instanceof Error ? e.message : 'Check dispatch details.') }
   }
   const inputField = (caption: string, value: string, change: (v: string) => void, type = 'number') => <label className={label}>{caption}<input type={type} min={type === 'number' ? 0 : undefined} step={type === 'number' ? 1 : undefined} value={value} onChange={e => change(e.target.value)} className={field} /></label>

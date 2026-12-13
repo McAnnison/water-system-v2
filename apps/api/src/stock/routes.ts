@@ -50,7 +50,7 @@ export function createStockRequestHandler(repository: StockRepository, authentic
         const input = body as unknown as CreateDispatchInput
         return send(res, 201, await repository.createDispatch(input, actor.id))
       }
-      const count = url.pathname.match(/^\\/api\\/stock\\/daily\\/(500ml|16L)\\/count$/)
+      const count = url.pathname.match(/^\/api\/stock\/daily\/(500ml|16L)\/count$/)
       if (req.method === 'PUT' && count) {
         if (!date) return send(res, 400, { error: 'date query parameter is required.' })
         const body = await readJson(req)

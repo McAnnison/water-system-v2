@@ -42,7 +42,7 @@ export class PostgresStockRepository implements StockRepository {
            VALUES ($1,$2,$3,$4,$5,$5) ON CONFLICT (business_date, product_id) DO NOTHING`,
           [date, entry.productId, entry.opening, entry.production, actorId])
       }
-      for (const entry of entries) {
+      for (const entry of [...entries].sort((a,b) => a.productId.localeCompare(b.productId))) {
         const locked = await client.query(
           'SELECT id, opening_quantity, production_quantity FROM daily_stock_entries WHERE business_date=$1 AND product_id=$2 FOR UPDATE',
           [date, entry.productId])
@@ -99,6 +99,7 @@ export class PostgresStockRepository implements StockRepository {
 
   async recordPhysicalCount(date: string, productId: ProductId, physicalCount: number, actorId: string): Promise<void> {
     assertBusinessDate(date)
+    assertQuantity(physicalCount, 'Physical count')
     const client = await this.pool.connect()
     try {
       await client.query('BEGIN')

@@ -1,5 +1,5 @@
 import type { Pool, PoolClient } from 'pg'
-import { calculateProductBalance, validateDailyEntries, validateDispatchLines, assertBusinessDate } from './domain.js'
+import { calculateProductBalance, validateDailyEntries, validateDispatchLines, assertBusinessDate, assertQuantity } from './domain.js'
 import type { CreateDispatchInput, DailyEntryInput, DailyRegister, DispatchRecord, ProductId, StockRepository } from './types.js'
 
 export class PostgresStockRepository implements StockRepository {

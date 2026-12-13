@@ -9,7 +9,7 @@ export class PostgresStockRepository implements StockRepository {
     assertBusinessDate(date)
     const entries = await this.pool.query('SELECT product_id, opening_quantity, production_quantity, physical_count FROM daily_stock_entries WHERE business_date = $1', [date])
     const rows = await this.pool.query(
-      `SELECT d.dispatch_code, d.customer, d.driver, d.vehicle, d.destination, d.created_at, d.created_by,
+      `SELECT d.id, d.dispatch_code, d.customer, d.driver, d.vehicle, d.destination, d.created_at, d.created_by,
        COALESCE(json_agg(json_build_object('productId', l.product_id, 'quantity', l.quantity)) FILTER (WHERE l.id IS NOT NULL), '[]'::json) AS lines
        FROM dispatches d LEFT JOIN dispatch_lines l ON l.dispatch_id = d.id
        WHERE d.business_date = $1 GROUP BY d.id ORDER BY d.created_at, d.dispatch_code`, [date])
@@ -89,7 +89,7 @@ export class PostgresStockRepository implements StockRepository {
       const dbId = String(result.rows[0].id)
       for (const line of input.lines) await client.query(
         'INSERT INTO dispatch_lines (dispatch_id, product_id, quantity) VALUES ($1,$2,$3)', [dbId, line.productId, line.quantity])
-      const record: DispatchRecord = { ...input, dispatchId: input.dispatchId.trim(), customer: input.customer.trim(), createdAt: result.rows[0].created_at.toISOString(), createdBy: actorId }
+      const record: DispatchRecord = { id: dbId, customer: input.customer.trim(), driver: input.driver, vehicle: input.vehicle, destination: input.destination, lines: input.lines.map(line => ({ product: line.productId, quantity: line.quantity })), createdAt: result.rows[0].created_at.toISOString(), createdBy: actorId }
       await this.writeAudit(client, actorId, 'DISPATCH_RECORDED', 'dispatch', dbId, record)
       await client.query('COMMIT')
       return record

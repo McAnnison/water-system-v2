@@ -47,6 +47,10 @@ export function createStockRequestHandler(repository: StockRepository, authentic
       if (req.method === 'POST' && url.pathname === '/api/stock/dispatches') {
         const body = await readJson(req)
         if (!object(body)) return send(res, 400, { error: 'Body must be a JSON object.' })
+        if (typeof body.businessDate !== 'string' || typeof body.dispatchId !== 'string' || typeof body.customer !== 'string' ||
+            typeof body.driver !== 'string' || typeof body.vehicle !== 'string' || typeof body.destination !== 'string' || !Array.isArray(body.lines)) {
+          return send(res, 400, { error: 'Dispatch requires businessDate, dispatchId, customer, driver, vehicle, destination and lines.' })
+        }
         const input = body as unknown as CreateDispatchInput
         return send(res, 201, await repository.createDispatch(input, actor.id))
       }

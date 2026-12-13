@@ -27,3 +27,10 @@ test('validates ISO business dates', () => {
   assertBusinessDate('2026-12-13')
   assert.throws(() => assertBusinessDate('13-12-2026'), /YYYY-MM-DD/)
 })
+
+test('rejects impossible calendar dates', () => {
+  assert.throws(() => assertBusinessDate('2026-02-30'), /valid calendar date/)
+})
+test('rejects quantities larger than PostgreSQL integer range', () => {
+  assert.throws(() => assertQuantity(2147483648, 'Opening stock'), /whole number/)
+})

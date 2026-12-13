@@ -52,7 +52,7 @@ export class PostgresStockRepository implements StockRepository {
         if (entry.opening + entry.production < Number(total.rows[0].quantity)) throw new Error('New available stock is below dispatched ' + entry.productId + ' quantity.')
         const previous = locked.rows[0]
         await client.query(
-          'UPDATE daily_stock_entries SET opening_quantity=$3, production_quantity=$4, updated_by=$5, updated_at=now(), version=version+1 WHERE business_date=$1 AND product_id=$2',
+          'UPDATE daily_stock_entries SET opening_quantity=$3, production_quantity=$4, physical_count=NULL, updated_by=$5, updated_at=now(), version=version+1 WHERE business_date=$1 AND product_id=$2',
           [date, entry.productId, entry.opening, entry.production, actorId])
         await this.writeAudit(client, actorId, 'DAILY_STOCK_SAVED', 'daily_stock_entry', String(previous.id), {
           businessDate: date, productId: entry.productId,

@@ -9,6 +9,7 @@
     "build:web": "npm run build --workspace @sdk-water/web",
     "dev:api": "npm run dev --workspace @sdk-water/api",
     "build:api": "npm run build --workspace @sdk-water/api",
+    "test:api:stock": "npm run test:stock --workspace @sdk-water/api",
     "build": "npm run build:web && npm run build:api"
   },
   "devDependencies": {

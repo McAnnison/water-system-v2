@@ -4,7 +4,7 @@ export const PRODUCT_CATALOG: Record<ProductId, { name: string; unit: string }> 
   '16L': { name: '16L dispenser water', unit: 'units' },
 }
 export function assertBusinessDate(value: string): void {
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(value) || Number.isNaN(Date.parse(value + 'T00:00:00.000Z'))) throw new Error('Business date must use YYYY-MM-DD.')
+  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(value) || Number.isNaN(Date.parse(value + 'T00:00:00.000Z')) || new Date(value + 'T00:00:00.000Z').toISOString().slice(0, 10) !== value) throw new Error('Business date must be a valid calendar date in YYYY-MM-DD format.')
 }
 export function assertQuantity(value: unknown, label: string, allowZero = true): asserts value is number {
   if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < (allowZero ? 0 : 1)) throw new Error(label + ' must be a whole number ' + (allowZero ? 'greater than or equal to zero.' : 'greater than zero.'))

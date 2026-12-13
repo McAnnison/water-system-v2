@@ -10,7 +10,6 @@
     "dev:api": "npm run dev --workspace @sdk-water/api",
     "build:api": "npm run build --workspace @sdk-water/api",
     "build": "npm run build:web && npm run build:api",
-    "test:stock": "npm run test:stock --workspace @sdk-water/web",
     "test:stock": "npm run test:stock --workspace @sdk-water/web"
   },
   "devDependencies": { "@types/node": "^22.0.0", "tsx": "^4.19.0", "typescript": "^5.7.0" }

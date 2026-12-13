@@ -1,4 +1,5 @@
 import { FormEvent, ReactNode, useMemo, useState } from 'react'
+import OrchestratorDashboard from './OrchestratorDashboard'
 
 type Screen = 'sign-in' | 'create-account'
 
@@ -176,7 +177,9 @@ function CreateAccount({ onSignIn }: { onSignIn: () => void }) {
 }
 
 function App() {
+  const previewOrchestrator = new URLSearchParams(window.location.search).get('preview') === 'orchestrator'
   const [screen, setScreen] = useState<Screen>('sign-in')
+  if (previewOrchestrator) return <OrchestratorDashboard />
   return (
     <main className="min-h-screen bg-[#f4f8fb] lg:grid lg:grid-cols-[minmax(380px,0.88fr)_minmax(540px,1.12fr)]">
       <section className="relative hidden min-h-screen overflow-hidden bg-[#082e54] px-12 py-10 lg:flex lg:flex-col xl:px-16 xl:py-12">

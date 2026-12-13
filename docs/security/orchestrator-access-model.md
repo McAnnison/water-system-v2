@@ -2,13 +2,10 @@
 
 **Status:** Confirmed implementation baseline — business decisions recorded 13 December 2026.
 
-## Purpose
-The Orchestrator is the restricted account-management area of SDK Digital Operations. Authorised CEO/Admin users invite employees, assign approved roles and locations, manage account status, and review security activity. It is not public self-registration and it is not a substitute for server-side authorization.
-
 ## Confirmed business decisions
-- **Finance:** Admin and CEO have full access to revenue and expense records, including entry and reporting.
-- **Stock corrections:** Factory Supervisor can make and approve stock corrections. Every correction must record reason, actor, timestamp, before/after values and location. CEO/Admin retain oversight through reports and audit history.
-- **Locations:** SDK has one operating location today, but multiple factories/warehouses/distribution locations are planned. Design for multiple locations now; seed one primary location for current operations.
+- **Finance:** CEO and Admin have full access to revenue and expense records, including entry and reporting.
+- **Stock corrections:** Factory Supervisor can make and approve stock corrections. Each correction must retain reason, actor, timestamp, before/after values and location. CEO/Admin retain oversight through reporting and audit history.
+- **Locations:** SDK currently has one operating location, but multiple factories/warehouses/distribution locations are planned. Design for multiple locations now and seed one primary location.
 - **Invitation email policy:** Any valid email address may be invited by an authorised administrator. No company-domain allowlist. Activation verifies control of the exact invited email.
 
 ## Role assignment authority
@@ -36,7 +33,7 @@ The API derives actor identity and permissions from the authenticated session. N
 | Management reports | All | All | Operational scope | Dispatch scope | No |
 | Audit log | Yes | Yes | Own/related correction events | Own/related dispatch events | Own actions |
 
-This is the approved starting policy, subject to process-owner UAT. Implement granular permissions (e.g. `users.invite`, `finance.entry.create`, `stock.correction.approve`) and server-side checks, not role-name conditionals.
+This is the confirmed starting policy, subject to process-owner UAT. Implement granular permissions (e.g. `users.invite`, `finance.entry.create`, `stock.correction.approve`) and server-side checks, not role-name conditionals.
 
 ## Multi-location architecture
 Create location records and user-to-location assignments from the initial schema, even though there is one current location. Stock, production, dispatch, physical counts, corrections and operational reports carry a location identifier. API queries and mutations enforce location scope. CEO/Admin can access all locations; operational roles are scoped to assigned locations. Client-supplied location IDs never override server-authorised scope. Current deployment seeds one primary location.
@@ -44,7 +41,7 @@ Create location records and user-to-location assignments from the initial schema
 ## Invitation-based onboarding
 1. CEO/Admin enters full name, any valid email, role and location/department assignments.
 2. API normalises email and enforces case-insensitive uniqueness.
-3. API validates inviter's authority and creates a pending account/invitation.
+3. API validates inviter authority and creates a pending account/invitation.
 4. Send a cryptographically random, single-use activation link to the exact invited email.
 5. Store only a token hash; recommended 24-hour expiry; rate-limit issuance and resends.
 6. Invitee opens link and sets their own password. Possession of the link verifies the invited address; do not permit email substitution.
@@ -84,7 +81,7 @@ Suspension blocks authentication and revokes active sessions. Role/location chan
 - Only authenticated CEO/Admin access Orchestrator APIs.
 - Admin cannot create/promote/edit/suspend CEO/Admin, including direct API calls.
 - CEO/Admin have full finance access.
-- Factory Supervisor can create and approve stock corrections with immutable audit history.
+- Factory Supervisor can create and approve stock corrections with complete audit history.
 - Multi-location schema and server-side location scoping exist; one primary location is seeded.
 - Any valid email can be invited; activation verifies exact invited address.
 - Duplicate email detection is case-insensitive and race-safe.
@@ -96,5 +93,9 @@ Suspension blocks authentication and revokes active sessions. Role/location chan
 - Tests cover role boundaries, location isolation, invitation lifecycle, duplicate email, CEO protection and correction auditability.
 - UI has responsive accessible loading, empty, validation, error and success states.
 
-## Delivery notes
-Build on issue #14 and the monorepo web/API foundation. Deliver in reviewable vertical slices. The dashboard prototype is not a production identity system. Production readiness requires persistent database migrations, verified authentication/session integration, configured email delivery, server-side authorization, CI and security tests.
+## Delivery tracking
+- Parent feature: [Issue #32](https://github.com/McAnnison/water-system-v2/issues/32)
+- Persistent identity, invitation, email and location-scoped RBAC backend: [Issue #34](https://github.com/McAnnison/water-system-v2/issues/34)
+- Dashboard prototype is in [PR #33](https://github.com/McAnnison/water-system-v2/pull/33).
+
+The dashboard prototype is not a production identity system. Production readiness requires persistent database migrations, verified authentication/session integration, configured email delivery, server-side authorization, CI and security tests.

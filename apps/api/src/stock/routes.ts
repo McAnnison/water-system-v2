@@ -67,7 +67,8 @@ export function createStockRequestHandler(repository: StockRepository, authentic
       return send(res, 404, { error: 'Not found' })
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Unexpected server error.'
-      const databaseCode = typeof error === 'object' && error !== null && 'code' in error ? String((error as { code: unknown }).code) : ''\n      const status = databaseCode === '23505' || /exceed|insufficient|already exists|duplicate|before recording|before record|unique constraint/i.test(message) ? 409
+      const databaseCode = typeof error === 'object' && error !== null && 'code' in error ? String((error as { code: unknown }).code) : ''
+      const status = databaseCode === '23505' || /exceed|insufficient|already exists|duplicate|before recording|before record|unique constraint/i.test(message) ? 409
         : /required|must |whole number|YYYY-MM-DD|product|dispatch|greater than|each daily|both 500ml/i.test(message) ? 400 : 500
       return send(res, status, { error: message })
     }

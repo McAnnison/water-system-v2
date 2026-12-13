@@ -15,7 +15,7 @@ export class PostgresStockRepository implements StockRepository {
        WHERE d.business_date = $1 GROUP BY d.id ORDER BY d.created_at, d.dispatch_code`, [date])
     const byProduct = new Map(entries.rows.map(row => [row.product_id as ProductId, row]))
     const dispatches: DispatchRecord[] = rows.rows.map(row => ({
-      businessDate: date, dispatchId: row.dispatch_code, customer: row.customer, driver: row.driver,
+      id: row.dispatch_code, customer: row.customer, driver: row.driver,
       vehicle: row.vehicle, destination: row.destination, lines: row.lines,
       createdAt: row.created_at.toISOString(), createdBy: row.created_by,
     }))
@@ -89,7 +89,7 @@ export class PostgresStockRepository implements StockRepository {
       const dbId = String(result.rows[0].id)
       for (const line of input.lines) await client.query(
         'INSERT INTO dispatch_lines (dispatch_id, product_id, quantity) VALUES ($1,$2,$3)', [dbId, line.productId, line.quantity])
-      const record: DispatchRecord = { id: dbId, customer: input.customer.trim(), driver: input.driver, vehicle: input.vehicle, destination: input.destination, lines: input.lines.map(line => ({ product: line.productId, quantity: line.quantity })), createdAt: result.rows[0].created_at.toISOString(), createdBy: actorId }
+      const record: DispatchRecord = { id: input.dispatchId.trim(), customer: input.customer.trim(), driver: input.driver, vehicle: input.vehicle, destination: input.destination, lines: input.lines.map(line => ({ product: line.productId, quantity: line.quantity })), createdAt: result.rows[0].created_at.toISOString(), createdBy: actorId }
       await this.writeAudit(client, actorId, 'DISPATCH_RECORDED', 'dispatch', dbId, record)
       await client.query('COMMIT')
       return record
